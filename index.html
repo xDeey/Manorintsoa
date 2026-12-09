@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manorintsoa RAZAFIMAHAZO | Développeur Full Stack & Admin Systèmes</title>
-    <meta name="description" content="Portfolio de Manorintsoa RAZAFIMAHAZO, Développeur Full Stack et Admin Systèmes & Réseaux. Double compétence en développement web, infrastructure IT et analyse de données (Power BI).">
-    <meta name="keywords" content="Développeur Full Stack, Admin Systèmes, Réseaux, Power BI, C#, Python, Vue.js, Symfony, Madagascar, Antananarivo, RAZAFIMAHAZO">
+    <title>Manorintsoa RAZAFIMAHAZO | Développeur Full Stack React / Next.js, SaaS & Stripe</title>
+    <meta name="description" content="Portfolio de Manorintsoa RAZAFIMAHAZO, développeur full stack : React, Next.js, TypeScript, paiements Stripe et applications SaaS multi-utilisateurs. Projet Billflow (code public), double compétence admin systèmes et données.">
+    <meta name="keywords" content="Développeur Full Stack, React, Next.js, TypeScript, SaaS, Stripe, paiements, abonnements, PostgreSQL, Prisma, Admin Systèmes, Power BI, Python, Madagascar, Antananarivo, RAZAFIMAHAZO">
     <meta name="author" content="Manorintsoa RAZAFIMAHAZO">
-    <meta property="og:title" content="Manorintsoa RAZAFIMAHAZO | Portfolio">
-    <meta property="og:description" content="Développeur Full Stack & Admin Systèmes & Réseaux. Explorez mon univers numérique.">
+    <meta property="og:title" content="Manorintsoa RAZAFIMAHAZO | Développeur Full Stack React / Next.js">
+    <meta property="og:description" content="Développeur full stack : React, Next.js, Stripe, SaaS. Découvrez Billflow, un SaaS d’abonnements dont le code est public.">
     <meta property="og:type" content="website">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -329,6 +329,83 @@
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #00f0ff; }
 
+
+        /* =========================
+           ACCESSIBILITÉ (curseur masqué : le focus clavier doit se voir)
+        ========================= */
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid #00f0ff;
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        /* =========================
+           BILLFLOW : flux d'un événement Stripe
+        ========================= */
+        .pipe {
+            list-style: none;
+            position: relative;
+        }
+        .pipe::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 18px;
+            bottom: 18px;
+            width: 1px;
+            background: linear-gradient(to bottom, rgba(0,240,255,0.6), rgba(112,0,255,0.5));
+        }
+        .pipe-step {
+            position: relative;
+            display: flex;
+            gap: 1rem;
+            padding-bottom: 1.5rem;
+            transition: opacity 0.5s ease;
+        }
+        .pipe-step:last-child { padding-bottom: 0; }
+        .pipe-step.dim { opacity: 0.2; }
+        .pipe-num {
+            flex: 0 0 31px;
+            height: 31px;
+            border-radius: 50%;
+            background: #0a0a0f;
+            border: 1px solid rgba(0,240,255,0.6);
+            color: #00f0ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Tableau exigence -> preuve */
+        .proof-row {
+            display: grid;
+            gap: 0.5rem 2rem;
+            padding: 1.25rem 0;
+            border-top: 1px solid rgba(255,255,255,0.07);
+        }
+        @media (min-width: 768px) {
+            .proof-row { grid-template-columns: 15rem 1fr; }
+        }
+
+        .code-block {
+            background: #07070c;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.8rem;
+            line-height: 1.8;
+            color: #cbd5e1;
+            overflow-x: auto;
+            white-space: pre;
+        }
+        .code-block .c { color: #64748b; }
+
         @media (prefers-reduced-motion: reduce) {
             * {
                 animation-duration: 0.01ms !important;
@@ -361,10 +438,10 @@
             
             <div class="hidden md:flex items-center gap-8">
                 <a href="#about" class="nav-link text-sm font-medium hover-trigger">À PROPOS</a>
+                <a href="#billflow" class="nav-link text-sm font-medium hover-trigger">BILLFLOW</a>
                 <a href="#experience" class="nav-link text-sm font-medium hover-trigger">EXPÉRIENCE</a>
                 <a href="#stack" class="nav-link text-sm font-medium hover-trigger">STACK</a>
-                <a href="#projects" class="nav-link text-sm font-medium hover-trigger">PROJETS</a>
-                <a href="#lab" class="nav-link text-sm font-medium hover-trigger">LAB</a>
+                <a href="#projects" class="nav-link text-sm font-medium hover-trigger">AUTRES PROJETS</a>
                 <a href="#contact" class="nav-link text-sm font-medium hover-trigger">CONTACT</a>
             </div>
 
@@ -381,10 +458,10 @@
         <div class="md:hidden hidden bg-darker border-t border-white/5" id="mobile-menu">
             <div class="px-6 py-4 flex flex-col gap-4">
                 <a href="#about" class="text-sm text-gray-400 hover:text-primary">À PROPOS</a>
+                <a href="#billflow" class="text-sm text-gray-400 hover:text-primary">BILLFLOW</a>
                 <a href="#experience" class="text-sm text-gray-400 hover:text-primary">EXPÉRIENCE</a>
                 <a href="#stack" class="text-sm text-gray-400 hover:text-primary">STACK</a>
-                <a href="#projects" class="text-sm text-gray-400 hover:text-primary">PROJETS</a>
-                <a href="#lab" class="text-sm text-gray-400 hover:text-primary">LAB</a>
+                <a href="#projects" class="text-sm text-gray-400 hover:text-primary">AUTRES PROJETS</a>
                 <a href="#contact" class="text-sm text-gray-400 hover:text-primary">CONTACT</a>
                 <a href="cv.pdf" download class="text-sm text-primary font-medium">TÉLÉCHARGER LE CV</a>
             </div>
@@ -399,7 +476,7 @@
         <div class="hero-content">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 mb-6 reveal-up">
                 <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-                <span class="text-xs font-medium text-gray-400 tracking-wider">DISPONIBLE POUR DE NOUVEAUX DÉFIS</span>
+                <span class="text-xs font-medium text-gray-400 tracking-wider">DISPONIBLE À TEMPS PLEIN</span>
             </div>
             
             <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight reveal-up">
@@ -407,14 +484,22 @@
                 <span class="text-gradient-primary glow-text">RAZAFIMAHAZO</span>
             </h1>
             
-            <p class="text-xl md:text-2xl text-gray-400 font-light max-w-3xl mx-auto mb-10 reveal-up">
-                Développeur Full Stack <span class="text-primary mx-2">|</span> Admin Systèmes & Réseaux
+            <p class="text-xl md:text-2xl text-gray-400 font-light max-w-3xl mx-auto mb-6 reveal-up">
+                Développeur Full Stack React / Next.js <span class="text-primary mx-2">|</span> SaaS & paiements Stripe
             </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-2 max-w-2xl mx-auto mb-10 reveal-up">
+                <span class="tech-node">React</span>
+                <span class="tech-node">Next.js</span>
+                <span class="tech-node">TypeScript</span>
+                <span class="tech-node">Stripe</span>
+                <span class="tech-node">PostgreSQL</span>
+            </div>
             
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal-up">
-                <a href="#projects" class="group relative px-8 py-4 bg-primary text-dark font-bold rounded-full overflow-hidden hover-trigger">
+                <a href="#billflow" class="group relative px-8 py-4 bg-primary text-dark font-bold rounded-full overflow-hidden hover-trigger">
                     <span class="relative z-10 flex items-center gap-2">
-                        EXPLORER MON TRAVAIL
+                        VOIR BILLFLOW, MON SAAS
                         <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
                     </span>
                     <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
@@ -436,59 +521,174 @@
             <div class="grid md:grid-cols-2 gap-16 items-center">
                 <div class="reveal-up">
                     <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">
-                        Double Compétence.<br>
-                        <span class="text-gradient-primary">Vision Unique.</span>
+                        Full stack,<br>
+                        <span class="text-gradient-primary">du paiement à l’infrastructure.</span>
                     </h2>
                     <div class="space-y-4 text-gray-400 leading-relaxed">
-                        <p>Développeur Full Stack et Admin Systèmes & Réseaux, je combine la création d'applications web performantes avec la maîtrise de l'infrastructure sous-jacente.</p>
-                        <p>Mon expérience en analyse de données (Power BI) et en support utilisateur m'a forgé un profil rigoureux, orienté solutions et capable de comprendre les enjeux techniques aussi bien que métier.</p>
-                        <p>De la conception d'un jeu vidéo en C++ à la sécurisation d'infrastructures serveurs, je navigue avec aisance entre le code, les données et les réseaux.</p>
+                        <p>Je développe des applications web avec React, Next.js et TypeScript, côté interface comme côté serveur, et je branche les paiements Stripe : abonnements, factures, webhooks, remboursements.</p>
+                        <p>Mon parcours d’administrateur systèmes et d’analyste de données m’aide à reprendre un produit existant : je lis les flux, je vérifie les chiffres et je sais où regarder quand quelque chose casse.</p>
+                        <p>Je travaille en français (C2) et je note mes décisions : ce qui est fait, ce qui reste à faire, et ce qu’il vaut mieux soumettre avant une mise en production.</p>
                     </div>
-                    
+
                     <div class="grid grid-cols-2 gap-6 mt-10">
                         <div class="glass-card p-4 rounded-xl">
                             <div class="text-3xl font-bold text-primary mb-1">5+</div>
-                            <div class="text-sm text-gray-500">Années d'expérience</div>
+                            <div class="text-sm text-gray-500">Années d’expérience</div>
                         </div>
                         <div class="glass-card p-4 rounded-xl">
-                            <div class="text-3xl font-bold text-primary mb-1">3</div>
-                            <div class="text-sm text-gray-500">Langues parlées</div>
+                            <div class="text-3xl font-bold text-primary mb-1">C2</div>
+                            <div class="text-sm text-gray-500">Français (anglais B2)</div>
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="relative reveal-up">
                     <div class="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-2xl blur-3xl"></div>
                     <div class="relative glass-card rounded-2xl p-8 border border-white/10">
                         <h3 class="font-display text-xl font-bold mb-6 flex items-center gap-2">
                             <i data-lucide="cpu" class="w-5 h-5 text-primary"></i>
-                            Domaines d'Expertise
+                            Domaines d’Expertise
                         </h3>
                         <ul class="space-y-4">
                             <li class="flex items-start gap-3">
                                 <i data-lucide="check-circle" class="w-5 h-5 text-primary mt-0.5 flex-shrink-0"></i>
                                 <div>
-                                    <span class="font-medium text-white">Développement Web & Mobile</span>
-                                    <p class="text-sm text-gray-500">Applications hybrides, e-commerce, landing pages optimisées.</p>
+                                    <span class="font-medium text-white">Applications SaaS</span>
+                                    <p class="text-sm text-gray-500">Next.js, React, TypeScript, Prisma, PostgreSQL. Billflow en est la démonstration.</p>
                                 </div>
                             </li>
                             <li class="flex items-start gap-3">
                                 <i data-lucide="check-circle" class="w-5 h-5 text-primary mt-0.5 flex-shrink-0"></i>
                                 <div>
-                                    <span class="font-medium text-white">Administration Systèmes & Réseaux</span>
-                                    <p class="text-sm text-gray-500">Sécurisation, sauvegardes, support infrastructure IT.</p>
+                                    <span class="font-medium text-white">Paiements & facturation</span>
+                                    <p class="text-sm text-gray-500">Stripe Checkout, abonnements, webhooks ; passerelles de paiement sur des boutiques WooCommerce.</p>
                                 </div>
                             </li>
                             <li class="flex items-start gap-3">
                                 <i data-lucide="check-circle" class="w-5 h-5 text-primary mt-0.5 flex-shrink-0"></i>
                                 <div>
-                                    <span class="font-medium text-white">Analyse de Données & IA</span>
-                                    <p class="text-sm text-gray-500">Tableaux de bord Power BI, nettoyage et qualification de données.</p>
+                                    <span class="font-medium text-white">Infrastructure & données</span>
+                                    <p class="text-sm text-gray-500">Serveurs, sauvegardes, sécurisation ; tableaux de bord Power BI.</p>
                                 </div>
                             </li>
                         </ul>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Billflow Section -->
+    <section id="billflow" class="py-32 bg-darker relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-secondary/10 via-transparent to-transparent pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+
+            <div class="grid lg:grid-cols-5 gap-12 items-start mb-20">
+                <div class="lg:col-span-2 reveal-up">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Billflow, un SaaS d’abonnements de bout en bout</h2>
+                    <p class="text-gray-400 leading-relaxed mb-4">
+                        Application Next.js que j’ai construite seul : inscription, souscription via Stripe Checkout, espace client (factures, transactions, changement d’offre) et back-office administrateur (revenus, clients, abonnements, export CSV).
+                    </p>
+                    <p class="text-gray-400 leading-relaxed mb-8">
+                        Stripe fonctionne en mode test uniquement, et le code est public. Le dépôt contient le schéma, les tests et la liste de ses propres limites.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="tech-node">Next.js 16</span>
+                        <span class="tech-node">React 19</span>
+                        <span class="tech-node">TypeScript</span>
+                        <span class="tech-node">Tailwind CSS 4</span>
+                        <span class="tech-node">PostgreSQL 16</span>
+                        <span class="tech-node">Prisma 7</span>
+                        <span class="tech-node">Stripe</span>
+                    </div>
+                    <a href="https://github.com/xDeey/billflow" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-6 py-3 bg-white text-dark font-bold rounded-full hover:bg-primary transition-colors duration-300 hover-trigger">
+                        <i data-lucide="github" class="w-5 h-5"></i>
+                        Lire le code sur GitHub
+                    </a>
+                </div>
+
+                <div class="lg:col-span-3 reveal-up">
+                    <div class="glass-card rounded-2xl p-6 md:p-8 border border-white/10">
+                        <h3 class="font-display text-xl font-bold mb-1">Un paiement, de Stripe à la base de données</h3>
+                        <p class="text-sm text-gray-500 mb-8">Le chemin que suit chaque événement reçu par le webhook de Billflow.</p>
+                        <ol class="pipe" id="pipe">
+                            <li class="pipe-step">
+                                <span class="pipe-num">1</span>
+                                <div>
+                                    <p class="font-medium text-white">Stripe envoie un événement</p>
+                                    <p class="text-sm text-gray-400">Checkout terminé, facture payée ou en échec, remboursement, abonnement modifié : 19 types d’événements sont traités.</p>
+                                </div>
+                            </li>
+                            <li class="pipe-step">
+                                <span class="pipe-num">2</span>
+                                <div>
+                                    <p class="font-medium text-white">La signature est vérifiée sur le corps brut</p>
+                                    <p class="text-sm text-gray-400">Tout ce qui n’est pas signé correctement est rejeté, de même que les événements en mode réel.</p>
+                                </div>
+                            </li>
+                            <li class="pipe-step">
+                                <span class="pipe-num">3</span>
+                                <div>
+                                    <p class="font-medium text-white">L’événement n’est traité qu’une fois</p>
+                                    <p class="text-sm text-gray-400">Son identifiant est enregistré en base : si Stripe renvoie le même événement, il est ignoré.</p>
+                                </div>
+                            </li>
+                            <li class="pipe-step">
+                                <span class="pipe-num">4</span>
+                                <div>
+                                    <p class="font-medium text-white">L’objet est relu chez Stripe</p>
+                                    <p class="text-sm text-gray-400">L’application ne se fie pas au contenu reçu : elle relit l’abonnement ou la facture avant d’écrire.</p>
+                                </div>
+                            </li>
+                            <li class="pipe-step">
+                                <span class="pipe-num">5</span>
+                                <div>
+                                    <p class="font-medium text-white">La base est mise à jour</p>
+                                    <p class="text-sm text-gray-400">Abonnement, facture et transaction sont enregistrés ; l’espace client et le back-office affichent l’état réel.</p>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-5xl mx-auto reveal-up">
+                <h3 class="font-display text-2xl md:text-3xl font-bold mb-2">Ce que demande un SaaS en production, et ce que Billflow montre</h3>
+                <p class="text-gray-400 mb-8">Chaque ligne renvoie à du code que vous pouvez lire dans le dépôt.</p>
+
+                <div>
+                    <div class="proof-row">
+                        <p class="font-medium text-white">React et Next.js</p>
+                        <p class="text-sm text-gray-400">Next.js 16 (App Router) et React 19 : pages publiques, tableau de bord client, back-office administrateur, Server Actions, graphiques de revenus.</p>
+                    </div>
+                    <div class="proof-row">
+                        <p class="font-medium text-white">Intégration de paiement</p>
+                        <p class="text-sm text-gray-400">Stripe Checkout et portail client, changement d’offre (l’ancienne offre reste en place si le paiement échoue), annulation, réactivation, remboursements. Parcours testés avec les cartes de test : succès, 3D Secure, refus.</p>
+                    </div>
+                    <div class="proof-row">
+                        <p class="font-medium text-white">Multi-utilisateurs</p>
+                        <p class="text-sm text-gray-400">Rôles utilisateur et administrateur, contrôle d’accès sur chaque page et chaque action, sessions en base avec jeton haché, limitation de débit partagée entre instances via PostgreSQL.</p>
+                    </div>
+                    <div class="proof-row">
+                        <p class="font-medium text-white">Fiabilité</p>
+                        <p class="text-sm text-gray-400">Montant et offre décidés côté serveur, aucune donnée de carte dans l’application, 10 tests automatisés (webhook, états d’abonnement, redirections, export CSV).</p>
+                    </div>
+                    <div class="proof-row border-b border-white/[0.07]">
+                        <p class="font-medium text-white">Force de proposition</p>
+                        <p class="text-sm text-gray-400">Le README liste ce qui manque avant une vraie mise en production : fonctionnalités par offre fictives, pas de TVA, pas de réinitialisation de mot de passe. Je préfère le dire avant qu’on le découvre.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-5xl mx-auto mt-16 reveal-up">
+                <h3 class="font-display text-xl font-bold mb-2">Le lancer en local</h3>
+                <p class="text-sm text-gray-500 mb-4">Trois comptes de démonstration (administrateur, abonnée Pro, offre Free) permettent de parcourir l’application sans configurer Stripe.</p>
+                <div class="code-block" role="region" aria-label="Commandes pour lancer Billflow" tabindex="0">npm install
+cp .env.example .env
+npm run db:up       <span class="c"># PostgreSQL via Docker</span>
+npm run db:deploy   <span class="c"># crée les tables</span>
+npm run db:seed     <span class="c"># données de démonstration</span>
+npm run dev         <span class="c"># http://localhost:3000</span></div>
             </div>
         </div>
     </section>
@@ -516,7 +716,7 @@
                         <div class="md:w-1/2">
                             <div class="glass-card p-6 rounded-xl">
                                 <ul class="space-y-2 text-sm text-gray-400">
-                                    <li>• Analyse et qualification de contenus utilisateurs pour détecter les contenus problématiques.</li>
+                                    <li>• Analyse et qualification de contenus utilisateurs, détection d’anomalies.</li>
                                     <li>• Création de tableaux de bord Power BI pour le suivi des KPI de qualité.</li>
                                     <li>• Fiabilisation des jeux de données (annotation, nettoyage) pour les modèles d'IA.</li>
                                 </ul>
@@ -637,23 +837,43 @@
         <div class="max-w-7xl mx-auto px-6 relative z-10">
             <div class="text-center mb-16 reveal-up">
                 <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Galaxie Technologique</h2>
-                <p class="text-gray-400">Les outils et langages qui composent mon univers de développement.</p>
+                <p class="text-gray-400">Les outils et langages que j’utilise, de l’interface à l’infrastructure.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-card p-6 rounded-2xl reveal-up md:col-span-2 lg:col-span-3">
+                    <h3 class="font-display text-lg font-bold mb-1 flex items-center gap-2 text-primary">
+                        <i data-lucide="credit-card" class="w-5 h-5"></i> SaaS & paiements
+                    </h3>
+                    <p class="text-sm text-gray-500 mb-4">La pile utilisée dans Billflow.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tech-node">React 19</span>
+                        <span class="tech-node">Next.js 16 (App Router)</span>
+                        <span class="tech-node">TypeScript</span>
+                        <span class="tech-node">Server Actions</span>
+                        <span class="tech-node">Tailwind CSS 4</span>
+                        <span class="tech-node">Prisma</span>
+                        <span class="tech-node">PostgreSQL</span>
+                        <span class="tech-node">Stripe Checkout</span>
+                        <span class="tech-node">Webhooks Stripe</span>
+                        <span class="tech-node">Zod</span>
+                        <span class="tech-node">Docker</span>
+                    </div>
+                </div>
+
                 <div class="glass-card p-6 rounded-2xl reveal-up">
                     <h3 class="font-display text-lg font-bold mb-4 flex items-center gap-2 text-primary">
                         <i data-lucide="code-2" class="w-5 h-5"></i> Langages
                     </h3>
                     <div class="flex flex-wrap gap-2">
-                        <span class="tech-node">C</span>
-                        <span class="tech-node">C++</span>
-                        <span class="tech-node">C#</span>
-                        <span class="tech-node">Java</span>
+                        <span class="tech-node">TypeScript</span>
+                        <span class="tech-node">JavaScript</span>
                         <span class="tech-node">Python</span>
                         <span class="tech-node">PHP</span>
-                        <span class="tech-node">JavaScript</span>
-                        <span class="tech-node">TypeScript</span>
+                        <span class="tech-node">C#</span>
+                        <span class="tech-node">Java</span>
+                        <span class="tech-node">C++</span>
+                        <span class="tech-node">C</span>
                         <span class="tech-node">Pascal</span>
                         <span class="tech-node">VB.NET</span>
                         <span class="tech-node">XML</span>
@@ -665,6 +885,8 @@
                         <i data-lucide="globe" class="w-5 h-5"></i> Web & Frameworks
                     </h3>
                     <div class="flex flex-wrap gap-2">
+                        <span class="tech-node">React</span>
+                        <span class="tech-node">Next.js</span>
                         <span class="tech-node">HTML5</span>
                         <span class="tech-node">CSS3</span>
                         <span class="tech-node">Tailwind</span>
@@ -741,8 +963,8 @@
     <section id="projects" class="py-32 bg-darker">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center mb-16 reveal-up">
-                <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Projets & Réalisations</h2>
-                <p class="text-gray-400">Une sélection de travaux académiques et personnels.</p>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Autres projets</h2>
+                <p class="text-gray-400">Des travaux académiques et personnels qui montrent d’où je viens : applications de bureau, mobile, sécurité et jeu vidéo.</p>
             </div>
 
             <div class="grid md:grid-cols-2 gap-8">
@@ -825,27 +1047,6 @@
         </div>
     </section>
 
-    <!-- Lab Section -->
-    <section id="lab" class="py-32 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-6 text-center">
-            <div class="reveal-up">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/10 border border-secondary/30 text-secondary mb-6">
-                    <i data-lucide="flask-conical" class="w-4 h-4"></i>
-                    <span class="text-xs font-medium tracking-wider">ZONE EXPÉRIMENTALE</span>
-                </div>
-                <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Le Laboratoire</h2>
-                <p class="text-gray-400 max-w-2xl mx-auto mb-10">
-                    Espace dédié à l'expérimentation créative : shaders WebGL, prototypes de jeux vidéo, visualisations de données interactives et installations numériques. 
-                    <br><span class="text-sm text-gray-600 mt-2 block">[ En cours de constitution - Bientôt des expériences interactives ]</span>
-                </p>
-                <div class="glass-card inline-flex items-center gap-3 px-6 py-4 rounded-full border border-white/10">
-                    <div class="w-2 h-2 bg-secondary rounded-full animate-pulse"></div>
-                    <span class="text-sm font-medium text-gray-300">Initialisation des prochains prototypes...</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- CV Download Section -->
     <section class="py-20 bg-darker border-y border-white/5">
         <div class="max-w-4xl mx-auto px-6 text-center reveal-up">
@@ -863,11 +1064,11 @@
         <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent pointer-events-none"></div>
         <div class="max-w-4xl mx-auto px-6 relative z-10 text-center">
             <h2 class="font-display text-5xl md:text-7xl font-bold mb-8 reveal-up">
-                LET'S BUILD<br>
-                <span class="text-gradient-primary">SOMETHING EXTRAORDINARY.</span>
+                Un SaaS à reprendre ?<br>
+                <span class="text-gradient-primary">Parlons-en.</span>
             </h2>
             <p class="text-xl text-gray-400 mb-12 reveal-up">
-                Ouvert aux opportunités en développement full stack, administration systèmes et analyse de données.
+                Disponible à temps plein pour reprendre, faire évoluer et fiabiliser un produit SaaS. Échange en français, par e-mail, téléphone ou WhatsApp.
             </p>
 
             <div class="grid md:grid-cols-3 gap-6 mb-16 reveal-up">
@@ -897,6 +1098,12 @@
             </div>
 
             <div class="flex justify-center gap-6 reveal-up">
+                <a href="https://github.com/xDeey" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-primary hover:bg-primary/10 transition-all hover-trigger" aria-label="GitHub">
+                    <i data-lucide="github" class="w-5 h-5"></i>
+                </a>
+                <a href="https://wa.me/261349415644" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-primary hover:bg-primary/10 transition-all hover-trigger" aria-label="WhatsApp">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                </a>
                 <a href="https://www.linkedin.com/in/manorintsoa-razafimahazo-90b530222" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-primary hover:bg-primary/10 transition-all hover-trigger" aria-label="LinkedIn">
                     <i data-lucide="linkedin" class="w-5 h-5"></i>
                 </a>
@@ -940,14 +1147,14 @@
             }, 800);
         }
 
-        const fallbackTimeout = setTimeout(hideLoader, 3000);
+        const fallbackTimeout = setTimeout(hideLoader, 2000);
 
         const loaderInterval = setInterval(() => {
             if (loaderFinished) {
                 clearInterval(loaderInterval);
                 return;
             }
-            progress += Math.random() * 20 + 8;
+            progress += Math.random() * 25 + 15;
             if (progress > 100) progress = 100;
             loaderProgressEl.style.width = progress + '%';
 
@@ -975,6 +1182,30 @@
             initAnimations();
             initMobileMenu();
             initActiveNav();
+            initPipe();
+        }
+
+        /* =========================
+           BILLFLOW : le flux s'allume étape par étape
+        ========================= */
+        function initPipe() {
+            const pipe = document.getElementById('pipe');
+            if (!pipe || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            const steps = pipe.querySelectorAll('.pipe-step');
+            steps.forEach(step => step.classList.add('dim'));
+
+            ScrollTrigger.create({
+                trigger: pipe,
+                start: 'top 75%',
+                once: true,
+                onEnter: () => {
+                    steps.forEach((step, i) => {
+                        setTimeout(() => step.classList.remove('dim'), i * 500);
+                    });
+                }
+            });
         }
 
         /* =========================
